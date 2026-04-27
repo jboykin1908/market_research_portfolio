@@ -62,6 +62,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0e0e0e;display:flex
 .about-text p+p{margin-top:0.85rem;}
 #p-work{display:none;background:var(--forest);padding:34px 42px;flex-direction:column;}
 #p-work.on{display:flex !important;}
+#p-work-marketing{display:none;background:var(--forest);padding:34px 42px;flex-direction:column;}
+#p-work-marketing.on{display:flex !important;}
 .whead{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,0.1);}
 .whead h2{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--cream);}
 .whead h2 em{color:var(--sage);font-style:italic;}
@@ -96,6 +98,8 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0e0e0e;display:flex
 .vdesc{font-family:'Crimson Pro',serif;font-size:1.05rem;line-height:1.65;color:var(--taupe);font-weight:300;}
 #p-ai{display:none;grid-template-columns:1fr 1fr;}
 #p-ai.on{display:grid !important;}
+#p-culturelens{display:none;grid-template-columns:1fr 1fr;}
+#p-culturelens.on{display:grid !important;}
 .ai-l{background:var(--forest);padding:36px 50px 28px;display:flex;flex-direction:column;justify-content:flex-start;}
 .aip{font-family:'Crimson Pro',serif;font-size:1.15rem;color:var(--cream);line-height:1.75;font-weight:300;margin-top:4.5rem;}
 .ai-r{background:var(--cream-light);padding:36px 50px 28px;display:flex;flex-direction:column;justify-content:center;gap:1.1rem;}
@@ -110,6 +114,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0e0e0e;display:flex
 .aitool{font-family:'DM Mono',monospace;font-size:0.42rem;letter-spacing:0.09em;text-transform:uppercase;color:var(--olive);border:1px solid var(--sage);padding:0.16rem 0.36rem;}
 #p-expertise{background:var(--forest);padding:80px 100px;}
 #p-expertise.on{display:flex !important;align-items:center;justify-content:center;}
+#p-expertise-product.on{display:flex !important;align-items:center;justify-content:center;}
 .exp-quote{font-family:'Playfair Display',serif;font-size:2rem;font-weight:400;line-height:1.55;color:var(--cream);text-align:center;max-width:820px;}
 .exp-quote em{font-style:italic;color:var(--sage);}
 #p-leadership{display:none;background:var(--cream);padding:36px 50px 28px;flex-direction:column;justify-content:flex-start;}
@@ -201,6 +206,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0e0e0e;display:flex
 .curator-done:hover{background:rgba(143,166,136,0.15);}
 .curator-export{color:rgba(255,255,255,0.5);border:1px solid rgba(255,255,255,0.15);margin-right:8px;}
 .curator-export:hover{background:rgba(255,255,255,0.06);color:var(--cream);border-color:rgba(255,255,255,0.3);}
+.preset-btn.on{background:rgba(143,166,136,0.15) !important;color:var(--sage) !important;border-color:rgba(143,166,136,0.5) !important;}
 
 
 /* PRINT / PDF EXPORT */
@@ -235,6 +241,7 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0e0e0e;display:flex
   .about-body { padding:0 !important; max-width:680px; }
 
   #p-work { display:flex !important; background:var(--forest) !important; padding:48px 64px; flex-direction:column; }
+  #p-work-marketing { display:flex !important; background:var(--forest) !important; padding:48px 64px; flex-direction:column; }
   .wcols { display:grid; grid-template-columns:1fr 260px; flex:none; height:100%; }
 
   #p-values { display:flex !important; background:var(--cream) !important; padding:48px 64px; }
@@ -242,11 +249,14 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0e0e0e;display:flex
 
   #p-ai { display:grid !important; background:var(--forest) !important; }
 
+  #p-culturelens { display:grid !important; grid-template-columns:1fr 1fr; background:var(--forest) !important; }
+
   #p-leadership { display:flex !important; background:var(--cream) !important; padding:48px 64px; }
   .abody { max-height:none !important; padding-bottom:10px !important; overflow:visible !important; }
 
   #p-expertise { display:flex !important; background:var(--forest) !important; align-items:center; justify-content:center; }
 
+  #p-expertise-product { display:flex !important; background:var(--forest) !important; align-items:center; justify-content:center; }
   #p-cs-index { display:none !important; }
   #p-cs-toc { display:flex !important; flex-direction:column; background:var(--forest) !important; padding:48px 64px; height:100vh; max-height:100vh; page-break-after:always !important; break-after:page !important; }
   .toc-eyebrow-print { font-family:'DM Mono',monospace; font-size:0.52rem; letter-spacing:0.22em; text-transform:uppercase; color:var(--sage); display:block; margin-bottom:10px; }
@@ -282,13 +292,13 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0e0e0e;display:flex
     <div class="nav-top">
       <span class="nav-eyebrow">Research Portfolio &middot; 2026</span>
       <div class="nav-name">Jerilyn Boykin</div>
-      <div class="nav-role">Mixed Methods Researcher</div>
+      <div class="nav-role">Product &amp; Marketing Researcher</div>
     </div>
     <div class="nav-scroll" id="navScroll">
       <span class="nav-group">Profile</span>
       <button class="nbtn on" data-panel="p-about"><span class="nbtn-num"></span><span class="nbtn-label">About Me</span></button>
-      <button class="nbtn" data-panel="p-work"><span class="nbtn-num"></span><span class="nbtn-label">Work History</span></button>
-      <button class="nbtn" data-panel="p-expertise"><span class="nbtn-num"></span><span class="nbtn-label">My Expertise</span></button>
+      <button class="nbtn" id="workNavBtn" data-panel="p-work"><span class="nbtn-num"></span><span class="nbtn-label">Work History</span></button>
+      <button class="nbtn" id="expertiseNavBtn" data-panel="p-expertise"><span class="nbtn-num"></span><span class="nbtn-label">My Expertise</span></button>
       <div class="nav-sep"></div>
       <span class="nav-group" id="approachNavGroup">Approach</span>
       <div id="approachNav"></div>
@@ -324,10 +334,10 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0e0e0e;display:flex
       <div class="wcols" style="flex:1;">
         <div class="wleft">
           <div>
-            <div class="wrow"><span class="wdate">2023&ndash;Now</span><div><div class="wco">Block</div><div class="wrole">Market Insights Researcher</div><div class="wdept">Cash App &amp; Afterpay</div><span class="wtag">Fin-tech</span></div></div>
-            <div class="wrow"><span class="wdate">2020&ndash;2023</span><div><div class="wco">Meta</div><div class="wrole">Market Insights Researcher</div><div class="wdept">Instagram</div><span class="wtag">Social Media / Tech</span></div></div>
+            <div class="wrow"><span class="wdate">2023&ndash;Now</span><div><div class="wco">Block</div><div class="wrole">Researcher, Commerce &amp; Payments</div><div class="wdept">Cash App &amp; Afterpay</div><span class="wtag">Fin-tech</span></div></div>
+            <div class="wrow"><span class="wdate">2020&ndash;2023</span><div><div class="wco">Meta</div><div class="wrole">Researcher, Instagram Shop</div><div class="wdept">Instagram</div><span class="wtag">Social Media / Tech</span></div></div>
             <div class="wrow"><span class="wdate">2018&ndash;2020</span><div><div class="wco">Viacom</div><div class="wrole">Sr. Director of Insights</div><div class="wdept">BET</div><span class="wtag">Entertainment / Media</span></div></div>
-            <div class="wrow"><span class="wdate">2016&ndash;2018</span><div><div class="wco">Tory Burch</div><div class="wrole">Sr. Manager, Market Research</div><span class="wtag">Fashion / Retail</span></div></div>
+            <div class="wrow"><span class="wdate">2016&ndash;2018</span><div><div class="wco">Tory Burch</div><div class="wrole">Sr Manager, Market &amp; Brand Research</div><span class="wtag">Fashion / Retail</span></div></div>
             <div class="wrow"><span class="wdate">2014&ndash;2016</span><div><div class="wco">Neiman Marcus Group</div><div class="wrole">Manager, Market Research</div><span class="wtag">Fashion / Retail</span></div></div>
           </div>
           <div class="wstats">
@@ -347,15 +357,58 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0e0e0e;display:flex
           <div>
             <span class="slabel">Skills</span>
             <div class="sklist">
-              <span class="wtag">Go-to-market Strategy</span><span class="wtag">Product-Market Fit</span>
-              <span class="wtag">Positioning &amp; Messaging</span><span class="wtag">Creative Asset Evaluation</span>
-              <span class="wtag">Campaign Measurement</span><span class="wtag">Monetization &amp; Pricing</span>
-              <span class="wtag">Market Sizing (TAM)</span><span class="wtag">Segmentation</span>
+              <span class="wtag">A/B Concept Testing</span><span class="wtag">User Interviews</span>
+              <span class="wtag">Journey Mapping</span><span class="wtag">Product-Market Fit</span>
+              <span class="wtag">Go-to-market Strategy</span><span class="wtag">Positioning &amp; Messaging</span>
+              <span class="wtag">Product &amp; Brand Trackers</span><span class="wtag">Campaign Measurement</span>
+              <span class="wtag">Creative Asset Evaluation</span><span class="wtag">Market Sizing (TAM)</span>
+              <span class="wtag">Monetization &amp; Pricing</span><span class="wtag">Segmentation / Personas</span>
               <span class="wtag">AI-Assisted Research</span><span class="wtag">A/B Testing</span>
               <span class="wtag">Conjoint, Maxdiff &amp; TURF</span><span class="wtag">Regression Modeling</span>
-              <span class="wtag">Longitudinal Tracking</span><span class="wtag">SPSS / SAS / Qualtrics</span>
-              <span class="wtag">Research Roadmap Dev.</span><span class="wtag">Stakeholder Influence</span>
+              <span class="wtag">SPSS / SAS / Qualtrics</span><span class="wtag">Research Communities</span>
               <span class="wtag">Vendor Management</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="panel" id="p-work-marketing" style="display:none;">
+      <div class="whead"><h2>Work <em>History</em></h2></div>
+      <div class="wcols" style="flex:1;">
+        <div class="wleft">
+          <div>
+            <div class="wrow"><span class="wdate">2023&ndash;Now</span><div><div class="wco">Block</div><div class="wrole">Market Insights Researcher, Brand &amp; Commerce</div><div class="wdept">Cash App &amp; Afterpay</div><span class="wtag">Fin-tech</span></div></div>
+            <div class="wrow"><span class="wdate">2020&ndash;2023</span><div><div class="wco">Meta</div><div class="wrole">Market Insights Researcher, Instagram Shop</div><div class="wdept">Instagram</div><span class="wtag">Social Media / Tech</span></div></div>
+            <div class="wrow"><span class="wdate">2018&ndash;2020</span><div><div class="wco">Viacom</div><div class="wrole">Director of Insights</div><div class="wdept">BET</div><span class="wtag">Entertainment / Media</span></div></div>
+            <div class="wrow"><span class="wdate">2016&ndash;2018</span><div><div class="wco">Tory Burch</div><div class="wrole">Sr Manager, Market &amp; Brand Research</div><span class="wtag">Fashion / Retail</span></div></div>
+            <div class="wrow"><span class="wdate">2014&ndash;2016</span><div><div class="wco">Neiman Marcus Group</div><div class="wrole">Manager, Market Research</div><span class="wtag">Fashion / Retail</span></div></div>
+          </div>
+          <div class="wstats">
+            <div><div class="snum">10+</div><div class="slbl">Years</div></div>
+            <div><div class="snum">5</div><div class="slbl">Companies</div></div>
+            <div><div class="snum">4</div><div class="slbl">Industries</div></div>
+          </div>
+        </div>
+        <div class="wright">
+          <div>
+            <span class="slabel">Education</span>
+            <div style="display:flex;flex-direction:column;gap:7px;">
+              <div><div class="edeg">M.S. Statistical Science</div><div class="esch">Southern Methodist University</div></div>
+              <div><div class="edeg">B.A. Mathematics</div><div class="esch">Texas Tech University</div></div>
+            </div>
+          </div>
+          <div>
+            <span class="slabel">Skills</span>
+            <div class="sklist">
+              <span class="wtag">Go-to-market Strategy</span><span class="wtag">Positioning &amp; Messaging</span>
+              <span class="wtag">Product-Market Fit</span><span class="wtag">Brand Tracking</span>
+              <span class="wtag">Campaign Measurement</span><span class="wtag">Creative Asset Evaluation</span>
+              <span class="wtag">Market Sizing (TAM)</span><span class="wtag">Monetization &amp; Pricing</span>
+              <span class="wtag">Segmentation / Personas</span><span class="wtag">AI-Assisted Research</span>
+              <span class="wtag">A/B Testing</span><span class="wtag">Conjoint, Maxdiff &amp; TURF</span>
+              <span class="wtag">Regression Modeling</span><span class="wtag">SPSS / SAS / Qualtrics</span>
+              <span class="wtag">Research Communities</span><span class="wtag">Research Roadmap Development</span>
+              <span class="wtag">Stakeholder Influence</span><span class="wtag">Vendor Management</span>
             </div>
           </div>
         </div>
@@ -387,6 +440,57 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0e0e0e;display:flex
         <div class="aitools"><span class="aitool">Automated Analysis</span><span class="aitool">Custom Agents</span><span class="aitool">Cursor</span><span class="aitool">Goose</span><span class="aitool">Claude</span><span class="aitool">ChatGPT</span><span class="aitool">Gemini</span></div>
       </div>
     </div>
+    <div class="panel" id="p-culturelens">
+      <div class="ai-l" style="justify-content:flex-start;gap:0.9rem;overflow-y:auto;">
+        <span class="eyebrow">AI Research Instrument</span>
+        <div class="aih">Culture<em>Lens</em></div>
+        <div style="font-family:'DM Mono',monospace;font-size:0.44rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--taupe);margin-top:-4px;">Designed &amp; built by me &middot; 2026</div>
+        <p class="aip" style="margin-top:0.5rem;font-size:0.95rem;line-height:1.65;">An AI-augmented platform that helps researchers understand what's trending, why it matters, and how it shows up differently around the world — in seconds instead of days. Built across four modules:</p>
+        <div style="display:flex;flex-direction:column;gap:0.45rem;margin-top:0.2rem;">
+          <div class="aicard"><div class="aicard-lbl">01 &mdash; Trend Discovery</div><div class="aicard-txt">Surfaces 7 emerging cultural trends by category and market, with signal strength and heat level.</div></div>
+          <div class="aicard"><div class="aicard-lbl">02 &mdash; Zeitgeist Digest</div><div class="aicard-txt">Deep-dives any trend — drivers, platform breakdown, audience profile by age, gender, and interest group.</div></div>
+          <div class="aicard"><div class="aicard-lbl">03 &mdash; Semiotics Lab</div><div class="aicard-txt">Upload an image or describe a cultural artifact. Get a structured semiotic analysis with strategic implications.</div></div>
+          <div class="aicard"><div class="aicard-lbl">04 &mdash; Global Localizer</div><div class="aicard-txt">Translates any macro trend into local expressions across USA, UK, Brazil, South Korea, and Nigeria.</div></div>
+        </div>
+        <div class="aitools" style="margin-top:0.5rem;">
+          <span class="aitool">Anthropic API</span>
+          <span class="aitool">React</span>
+          <span class="aitool">Custom Research Frameworks</span>
+          <span class="aitool">Semiotics</span>
+          <span class="aitool">Trend Forecasting</span>
+        </div>
+      </div>
+      <div style="background:var(--cream-light);padding:16px 16px 16px 20px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;">
+        <div style="position:relative;width:100%;display:flex;align-items:center;justify-content:center;">
+
+          <!-- Composition wrapper: 20% smaller than before -->
+          <div style="position:relative;width:100%;height:640px;">
+
+            <!-- Input image: small, top-left, behind output -->
+            <div style="position:absolute;top:0;left:0;width:34%;z-index:1;display:flex;flex-direction:column;gap:4px;">
+              <div style="font-family:'DM Mono',monospace;font-size:0.34rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--taupe);text-align:left;">Input &mdash; @duolingo IG &middot; Apr 6, 2026</div>
+              <img src="culturelens_semiotic2.png" alt="Netflix Strong Black Lead meme input" style="width:100%;object-fit:contain;display:block;box-shadow:0 6px 20px rgba(0,0,0,0.18);">
+            </div>
+
+            <!-- 90-degree SVG arrow: from bottom of input image down, then right stopping before output -->
+            <div style="position:absolute;top:230px;left:4%;z-index:3;width:90px;height:80px;">
+              <svg width="90" height="80" viewBox="0 0 90 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="20" y1="0" x2="20" y2="60" stroke="#8FA688" stroke-width="1.5"/>
+                <line x1="20" y1="60" x2="90" y2="60" stroke="#8FA688" stroke-width="1.5"/>
+                <polyline points="83,53 90,60 83,67" stroke="#8FA688" stroke-width="1.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <!-- Output image: large, pushed down so only top-left corner overlaps with bottom-right of input -->
+            <div style="position:absolute;top:210px;right:-8px;width:76%;z-index:2;display:flex;flex-direction:column;gap:4px;">
+              <img src="culturelens_semiotic1.png" alt="Semiotics Lab analysis output" style="width:100%;object-fit:contain;display:block;box-shadow:0 10px 36px rgba(0,0,0,0.18);">
+              <div style="font-family:'DM Mono',monospace;font-size:0.34rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--taupe);text-align:left;">Output &mdash; Semiotics Lab Analysis</div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
     <div class="panel" id="p-leadership">
       <span class="eyebrow">Research Leadership</span>
       <div class="ptitle" style="font-size:2rem;margin-bottom:3px;">Experienced across both <em>manager and senior IC</em> tracks.</div>
@@ -402,6 +506,12 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0e0e0e;display:flex
       <div style="display:flex;flex-direction:column;align-items:center;gap:2rem;">
         <div style="font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--sage);">Market &nbsp;|&nbsp; Product</div>
         <div class="exp-quote">My expertise sits at the intersection of marketing and product: <em>understanding not just how people use and experience products, but what drives the decisions they make,</em> what they believe about brands, and how all of it connects to business outcomes.</div>
+      </div>
+    </div>
+    <div class="panel" id="p-expertise-product" style="background:var(--forest);display:none;align-items:center;justify-content:center;">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:2rem;">
+        <div style="font-family:'DM Mono',monospace;font-size:0.62rem;letter-spacing:0.28em;text-transform:uppercase;color:var(--sage);">Product &nbsp;|&nbsp; Market</div>
+        <div class="exp-quote">My expertise sits at the intersection of product and marketing: <em>understanding not just what drives the decisions people make, but how they use and experience products,</em> how those experiences shape what they believe about brands, and how all of it connects to business outcomes.</div>
       </div>
     </div>
     <div class="panel" id="p-close">
@@ -433,7 +543,16 @@ html,body{width:100%;height:100%;overflow:hidden;background:#0e0e0e;display:flex
       <div class="curator-hint">Shift+E to close</div>
     </div>
     <div class="curator-body" id="curatorBody">
-      <span class="curator-section">Approach</span>
+      <!-- Preset switcher -->
+      <div style="padding:10px 24px 6px;display:flex;gap:8px;">
+        <button class="preset-btn" data-preset="product" onclick="applyPreset('product')" style="font-family:'DM Mono',monospace;font-size:0.44rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.35rem 0.8rem;border:1px solid rgba(255,255,255,0.15);background:none;cursor:pointer;color:rgba(255,255,255,0.4);transition:background .15s,color .15s;">Product Roles</button>
+        <button class="preset-btn on" data-preset="marketing" onclick="applyPreset('marketing')" style="font-family:'DM Mono',monospace;font-size:0.44rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.35rem 0.8rem;border:1px solid rgba(143,166,136,0.4);background:none;cursor:pointer;color:var(--sage);transition:background .15s,color .15s;">Marketing Roles</button>
+      </div>
+      <div style="height:1px;background:rgba(255,255,255,0.06);margin:4px 0 2px;"></div>
+      <span class="curator-section">Profile Variants</span>
+      <div id="curatorWork"></div>
+      <div id="curatorExpertise"></div>
+      <span class="curator-section" style="margin-top:6px;">Approach</span>
       <div id="curatorApproach"></div>
       <span class="curator-section" style="margin-top:6px;">Selected Work</span>
       <div id="curatorCases"></div>
@@ -455,7 +574,8 @@ var CASES=[
   {id:5,title:"Afterpay Mobile App Integration",titleHtml:"Afterpay <em>Mobile App</em> Integration",cat:"Product Strategy Research",co:"Block \xb7 2025",methods:["Quant Survey","AI Analysis","Stakeholder Influence"],img:"afterpay_mobile.png",img2:"cash_mobile.png",imgPos:"center top",sideBySide:true,approach:"Block was evaluating whether to bring Afterpay\u2019s shopping and discovery features into the Cash App ecosystem \u2014 a significant product and engineering investment, and a potentially disruptive shift for Afterpay\u2019s existing user base. <strong>Teams assumed Afterpay users would not be open to moving their activity to Cash App. The brief was to validate. I had other ideas.</strong>",role:"Rather than validate that assumption, I reframed it as a testable hypothesis and designed a quantitative survey to understand what was actually driving behavior in Afterpay mobile, and what needed to be true in the Cash App experience to drive migration.",impact:"Research revealed that shopping wasn\u2019t a core job in Afterpay mobile \u2014 but it was deeply woven into the user\u2019s mental model. So deeply that Cash App would need to match the experience entirely \u2014 or risk losing users in the transition. Product <strong>postponed the integration indefinitely</strong>, avoiding a costly and premature engineering investment.",metric:"$0",metricLabel:"engineering investment \u2014 integration paused"},
   {id:6,title:"Understanding Needs of Black Creators",titleHtml:"Understanding Needs of <em>Black Creators</em>",cat:"Generative Research",co:"Instagram \xb7 2020",methods:["Qualitative IDIs","Vendor Mgmt"],img:"creators1.jpg",img2:"creators2.png",imgPos:"center top",approach:"Black creators have been foundational to Instagram\u2019s culture since its earliest days, shaping trends, often without proportional credit or compensation. As the influencer economy matured and the 2020 racial justice reckoning intensified pressure on platforms to act, <strong>Instagram needed to move beyond assumptions and develop a genuine, evidence-based understanding of Black creators\u2019 experiences.</strong>",role:"Executed qualitative IDIs with Black creators, sourcing a vendor with specialty in overlooked and hard-to-reach populations, managing a rigorous recruitment process with Data Science, and navigating a sensitive review with Policy and Comms to ensure research stayed compliant without softening the findings.",impact:"Research surfaced disparities in pay, visibility, and brand access, and revealed the competitive threat from YouTube, TikTok, OnlyFans, and Patreon to Black creator loyalty. Findings directly informed creator funds, Reels incentive bonuses, Black creator collective partnerships, <strong>#BlackOwned highlights</strong>, and internal conversations about algorithmic bias.",metric:"13M",metricLabel:"combined followers across 30+ Black creators interviewed"},
   {id:7,title:"Cash App Reskin",titleHtml:"Cash App <em>Reskin</em>",cat:"Design Evaluation",co:"Block \xb7 2025",methods:["Prototype Testing","Survey Research","Cross-Org Alignment"],img:"reskin1.png",img2:"reskin2.png",img3:"reskin3.png",imgPos:"center top",zigzagLayout:true,approach:"Cash App\u2019s creative team was driving toward a maturation of the brand aesthetic, a deliberate effort to position Cash App as more credible. But early into the reskin test, site metrics showed the new design underperforming. <strong>Growth Marketing pushed to revert; Creative pushed for iterative refinement.</strong> <strong>With no time for an A/B site intercept survey, the teams were at an impasse, and needed an insights-based resolution fast.</strong>",role:"I reframed the conflict as a researchable question, rallied Growth and Creative stakeholders around a research-led path, and designed a rapid A/B prototype test to isolate which design elements were driving the underperformance.",impact:"Research pinpointed the specific design issues: key art and product imagery and excessive negative space that triggered scam associations \u2014 both undermining credibility and contributing to early site abandonment. The findings resolved the deadlock, and established a new measurement framework used to evaluate subsequent site design iterations.",metric:"16%",metricLabel:"lift in mobile site attributed app downloads"},
-  {id:8,title:"Cash App Mobile Redesign",titleHtml:"Cash App <em>Mobile Redesign</em>",cat:"UX & Design Research",co:"Block \xb7 2025",methods:["Concept Testing","Qualitative IDIs","Design Evaluation"],img:"redesign1.png",img2:"redesign2.png",img3:"redesign3.png",img4:"redesign4.png",imgPos:"center top",zigzagLayout:true,approach:"Design set out to implement an intentionally unconventional layout approach for Cash App\u2019s mobile website redesign: a bold, green-forward aesthetic with a floating navigation, grid-based layout, and a visual language closer to a mobile app than a traditional banking site. Before development could move forward, we needed to pressure-test the direction to understand how the design impacted navigation and feature discoverability.",role:"A project sitting at the intersection of design and brand required a researcher who could credibly operate across both. I led qualitative concept testing across three design variations, conducting 90-minute 1:1 remote usability sessions with 14 current, lapsed, and prospective customers.",impact:"Research directly informed design and navigation decisions at a critical decision point, identifying the design variant that best facilitated below-the-fold feature discovery. <strong>Findings also exposed critical navigation failures related to the floating nav, the site\u2019s visual resemblance to the mobile app, and the persistent green background</strong> \u2014 all prompting a full rethink of the site\u2019s navigation architecture and design.",metric:"4",metricLabel:"critical navigation failures exposed"}
+  {id:8,title:"Cash App Mobile Redesign",titleHtml:"Cash App <em>Mobile Redesign</em>",cat:"UX & Design Research",co:"Block \xb7 2025",methods:["Concept Testing","Qualitative IDIs","Design Evaluation"],img:"redesign1.png",img2:"redesign2.png",img3:"redesign3.png",img4:"redesign4.png",imgPos:"center top",zigzagLayout:true,approach:"Design set out to implement an intentionally unconventional layout approach for Cash App\u2019s mobile website redesign: a bold, green-forward aesthetic with a floating navigation, grid-based layout, and a visual language closer to a mobile app than a traditional banking site. Before development could move forward, we needed to pressure-test the direction to understand how the design impacted navigation and feature discoverability.",role:"A project sitting at the intersection of design and brand required a researcher who could credibly operate across both. I led qualitative concept testing across three design variations, conducting 90-minute 1:1 remote usability sessions with 14 current, lapsed, and prospective customers.",impact:"Research directly informed design and navigation decisions at a critical decision point, identifying the design variant that best facilitated below-the-fold feature discovery. <strong>Findings also exposed critical navigation failures related to the floating nav, the site\u2019s visual resemblance to the mobile app, and the persistent green background</strong> \u2014 all prompting a full rethink of the site\u2019s navigation architecture and design.",metric:"4",metricLabel:"critical navigation failures exposed"},
+  {id:9,title:"Cash App Commerce Brand Tracker",titleHtml:"Cash App Commerce <em>Brand Tracker</em>",cat:"Research Infrastructure & Measurement",co:"Block \xb7 2025",methods:["Brand Tracking","AI Agent","Vendor Management"],img:"tracker1.png",img2:"tracker2.png",img3:"tracker3.png",imgPos:"center top",zigzagLayout:true,approach:"Cash App had a legacy brand-level tracker in place but no equivalent pulse on the health of its hero payment products, including Cash App Card, Cash Pay, and Afterpay\u2019s rapidly evolving BNPL suite. As the payments landscape grew increasingly competitive, with Venmo, Zelle, and Apple Pay all vying for the same consumer wallet share, understanding how Cash App\u2019s product suite was perceived relative to key competitors became critical.",role:"I selected and commissioned Material to launch the bi-annual Cash App Commerce Brand Tracker, measuring funnel health and consumer perceptions of Cash App as a payment provider against key competitors. By partnering closely with Marketing and Product stakeholders to define the measures, I ensured the tracker captured what their teams actually cared about \u2014 and would act on.",impact:"The Tracker became the definitive source for OKR measurement across Product and Marketing orgs, and elevated the reliability of measurement across marketing campaigns. To extend its reach further, <strong>I built a custom Goose AI agent on top of the tracker \u2014 enabling Product and Marketing partners to self-serve metrics on demand</strong> and significantly reducing research team dependency on routine data pulls.",metric:"300+",metricLabel:"Marketing &amp; Product XFN supported by Commerce Tracker AI Agent"}
 ];
 var navScroll=document.getElementById('navScroll');
 var csPanels=document.getElementById('csPanels');
@@ -515,24 +635,131 @@ scaleToFit();
 window.addEventListener('resize',scaleToFit);
 
 var APPROACH = [
-  {id:'p-values', label:'Research Philosophy'},
-  {id:'p-ai',     label:'AI in Research'},
-  {id:'p-leadership', label:'Research Leadership'}
+  {id:'p-values',            label:'Research Philosophy'},
+  {id:'p-ai',                label:'AI in Research'},
+  {id:'p-culturelens',       label:'AI Case Study'},
+  {id:'p-leadership',        label:'Research Leadership'}
 ];
 var approachState = [
-  {id:'p-values',     label:'Research Philosophy', visible:true},
-  {id:'p-ai',         label:'AI in Research',       visible:true},
-  {id:'p-leadership', label:'Research Leadership',  visible:false}
+  {id:'p-values',            label:'Research Philosophy',      visible:true},
+  {id:'p-ai',                label:'AI in Research',           visible:true},
+  {id:'p-culturelens',       label:'AI Case Study',            visible:true},
+  {id:'p-leadership',        label:'Research Leadership',      visible:false}
 ];
+var expertiseVariants = [
+  {id:'p-expertise',         label:'My Expertise (Marketing Lead)', visible:true},
+  {id:'p-expertise-product', label:'My Expertise (Product Lead)',   visible:false}
+];
+
+var PRESETS = {
+  product: {
+    label: 'Product Roles',
+    work: 'p-work',
+    expertise: 'p-expertise-product',
+    cases: [
+      {id:8, visible:true},
+      {id:7, visible:true},
+      {id:4, visible:true},
+      {id:5, visible:true},
+      {id:2, visible:true},
+      {id:6, visible:true},
+      {id:3, visible:false},
+      {id:1, visible:false},
+      {id:9, visible:false}
+    ]
+  },
+  marketing: {
+    label: 'Marketing Roles',
+    work: 'p-work-marketing',
+    expertise: 'p-expertise',
+    cases: [
+      {id:9, visible:true},
+      {id:1, visible:true},
+      {id:3, visible:true},
+      {id:2, visible:true},
+      {id:6, visible:true},
+      {id:8, visible:false},
+      {id:7, visible:false},
+      {id:4, visible:false},
+      {id:5, visible:false}
+    ]
+  }
+};
+
+function applyPreset(key){
+  var p = PRESETS[key];
+  if(!p) return;
+  // work history
+  workVariants.forEach(function(v){ v.visible = (v.id === p.work); });
+  applyWorkNav();
+  // expertise
+  expertiseVariants.forEach(function(v){ v.visible = (v.id === p.expertise); });
+  applyExpertiseNav();
+  // cases
+  p.cases.forEach(function(pc){
+    var s = curatorState.find(function(c){ return c.id === pc.id; });
+    if(s){ s.visible = pc.visible; }
+  });
+  // reorder curatorState to match preset order
+  var ordered = p.cases.map(function(pc){
+    return curatorState.find(function(c){ return c.id === pc.id; });
+  }).filter(Boolean);
+  ordered.forEach(function(o, i){ curatorState[i] = o; });
+  applyOrder();
+  renderExpertiseRows();
+  renderWorkRows();
+  // update preset buttons
+  document.querySelectorAll('.preset-btn').forEach(function(btn){
+    btn.classList.toggle('on', btn.dataset.preset === key);
+  });
+}
+
+var workVariants = [
+  {id:'p-work',           label:'Work History (Product)', visible:false},
+  {id:'p-work-marketing', label:'Work History (Marketing)', visible:true}
+];
+
+function applyWorkNav(){
+  var active = workVariants.find(function(v){ return v.visible; });
+  var btn = document.getElementById('workNavBtn');
+  if(btn && active) btn.dataset.panel = active.id;
+}
+
+function renderWorkRows(){
+  var body = document.getElementById('curatorWork');
+  if(!body) return;
+  body.innerHTML = '';
+  workVariants.forEach(function(s, idx){
+    var row = document.createElement('div');
+    row.className = 'curator-row' + (s.visible ? '' : ' hidden-case');
+    var vis = document.createElement('button');
+    vis.className = 'curator-vis' + (s.visible ? ' on' : '');
+    vis.innerHTML = s.visible
+      ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>'
+      : '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+    vis.addEventListener('click', function(){
+      workVariants.forEach(function(v, i){ v.visible = (i === idx); });
+      applyWorkNav();
+      renderWorkRows();
+    });
+    var info = document.createElement('div');
+    info.className = 'curator-info';
+    info.innerHTML = '<div class="curator-case-title">'+s.label+'</div>';
+    row.appendChild(vis);
+    row.appendChild(info);
+    body.appendChild(row);
+  });
+}
 var curatorState = [
-  {id:3, visible:true},
-  {id:1, visible:true},
-  {id:4, visible:true},
-  {id:2, visible:true},
-  {id:6, visible:true},
-  {id:8, visible:false},
-  {id:7, visible:false},
-  {id:5, visible:false}
+  {id:9, visible:true},   // Cash App Commerce Brand Tracker
+  {id:1, visible:true},   // Cash App "Cash In" Campaign
+  {id:3, visible:true},   // Afterpay Brand Diagnosis
+  {id:2, visible:true},   // Launching BET+
+  {id:6, visible:true},   // Understanding Needs of Black Creators
+  {id:8, visible:false},  // Cash App Mobile Redesign
+  {id:7, visible:false},  // Cash App Reskin
+  {id:4, visible:false},  // Afterpay Pricing Opportunities
+  {id:5, visible:false}   // Afterpay Mobile App Integration
 ];
 
 function getCaseById(id){
@@ -714,8 +941,46 @@ function renderCuratorRows(){
   document.getElementById('curatorCount').textContent = (visCS+visAP) + ' of ' + (curatorState.length+approachState.length) + ' slides visible';
 }
 
+function renderExpertiseRows(){
+  var body = document.getElementById('curatorExpertise');
+  if(!body) return;
+  body.innerHTML = '';
+  expertiseVariants.forEach(function(s, idx){
+    var row = document.createElement('div');
+    row.className = 'curator-row' + (s.visible ? '' : ' hidden-case');
+
+    var vis = document.createElement('button');
+    vis.className = 'curator-vis' + (s.visible ? ' on' : '');
+    vis.innerHTML = s.visible
+      ? '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>'
+      : '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+    vis.addEventListener('click', function(){
+      // radio behaviour: activate this one, deactivate the other
+      expertiseVariants.forEach(function(v, i){ v.visible = (i === idx); });
+      applyExpertiseNav();
+      renderExpertiseRows();
+    });
+
+    var info = document.createElement('div');
+    info.className = 'curator-info';
+    info.innerHTML = '<div class="curator-case-title">'+s.label+'</div>';
+
+    row.appendChild(vis);
+    row.appendChild(info);
+    body.appendChild(row);
+  });
+}
+
+function applyExpertiseNav(){
+  var active = expertiseVariants.find(function(v){ return v.visible; });
+  var btn = document.getElementById('expertiseNavBtn');
+  if(btn && active) btn.dataset.panel = active.id;
+}
+
 function openCurator(){
+  renderWorkRows();
   renderApproachRows();
+  renderExpertiseRows();
   renderCuratorRows();
   document.getElementById('curator-overlay').classList.add('open');
 }
@@ -735,6 +1000,8 @@ document.addEventListener('keydown', function(e){
 });
 
 applyApproachNav();
+applyExpertiseNav();
+applyWorkNav();
 applyOrder();
 
 document.getElementById('curatorExportBtn').addEventListener('click', function() {
